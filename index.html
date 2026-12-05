@@ -233,7 +233,14 @@
         e2.userChoice.then(function (r) { if (r.outcome === 'accepted') b.hidden = true; else ev = e2; }, function () {});
       } catch (err) {}
     });
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+    // Studioappen gäller bara startsidan, så att apparna under /gestus/, /c-kortet/ … öppnas som egna appar
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) {
+        rs.forEach(function (r) { if (new URL(r.scope).pathname === '/') r.unregister(); });
+      }).catch(function () {}).then(function () {
+        navigator.serviceWorker.register('sw.js', { scope: '/index.html' }).catch(function () {});
+      });
+    }
   })();
   </script>
   <script src="assets/tilt.js?v=10" defer></script>

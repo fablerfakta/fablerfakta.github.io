@@ -1,8 +1,8 @@
 // Fabler & Fakta Studio – gör sidan installerbar som app.
 // Nät först; startsidan sparas så att appen kan öppnas även utan nät.
-var CACHE = 'ff-v2';
+var CACHE = 'ff-v3';
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./']); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./index.html']); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (k) {
@@ -14,10 +14,10 @@ self.addEventListener('fetch', function (e) {
   e.respondWith(fetch(e.request).then(function (svar) {
     if (e.request.mode === 'navigate' && svar.ok) {
       var kopia = svar.clone();
-      caches.open(CACHE).then(function (c) { c.put('./', kopia); });
+      caches.open(CACHE).then(function (c) { c.put('./index.html', kopia); });
     }
     return svar;
   }).catch(function () {
-    return caches.match(e.request).then(function (m) { return m || caches.match('./'); });
+    return caches.match(e.request).then(function (m) { return m || caches.match('./index.html'); });
   }));
 });

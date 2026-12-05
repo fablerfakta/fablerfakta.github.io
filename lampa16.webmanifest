@@ -1,7 +1,7 @@
 {
   "name": "Fabler & Fakta Studio",
   "short_name": "Fabler & Fakta",
-  "start_url": "/",
+  "start_url": "/index.html",
   "display": "standalone",
   "background_color": "#16131a",
   "theme_color": "#13102a",
@@ -20,5 +20,5 @@
     }
   ],
   "id": "/",
-  "scope": "/"
+  "scope": "/index.html"
 }
