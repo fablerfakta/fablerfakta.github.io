@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="assets/img/lampa14-apple-touch-icon.png">
   <link rel="preload" as="image" href="assets/img/hero-mobil-720.jpg" media="(max-aspect-ratio: 3/4)">
   <link rel="preload" as="image" href="assets/img/hero-1920.jpg?v=3" media="(min-aspect-ratio: 3/4)">
-  <link rel="stylesheet" href="assets/style.css?v=54">
+  <link rel="stylesheet" href="assets/style.css?v=55">
 </head>
 <body class="app-shell">
 <div class="scroller">
@@ -182,6 +182,7 @@
           });
           if (open) {
             box.hidden = false; btn.setAttribute('aria-expanded', 'true');
+            if (box.id === 'appar') fitApps();
             box.classList.remove('show'); void box.offsetWidth; box.classList.add('show');
             // ingen scroll: bakgrunden ska ligga still
           }
@@ -189,6 +190,22 @@
       });
 
       // tryck på bilden/logon för att stänga det som är öppet
+      // Krymp appkorten tills alla får plats ovanför menyn. Fler appar → mindre kort.
+      function fitApps() {
+        var box = document.getElementById('appar'), nav = document.querySelector('.bottomnav');
+        if (!box || box.hidden || !nav) return;
+        var bas = innerWidth >= 700 ? [4] : [2, 3];
+        var grans = nav.getBoundingClientRect().top - 10;
+        function passar() { return box.getBoundingClientRect().bottom - parseFloat(getComputedStyle(box).paddingBottom || 0) <= grans; }
+        for (var i = 0; i < bas.length; i++) {
+          box.style.setProperty('--cols', bas[i]);
+          for (var k = 1; k >= 0.6; k -= 0.03) {
+            box.style.setProperty('--k', k.toFixed(2));
+            if (passar()) return;
+          }
+        }
+      }
+      window.addEventListener('resize', fitApps);
       function closeAll() {
         pairs.forEach(function (q) {
           document.getElementById(q[1]).hidden = true;

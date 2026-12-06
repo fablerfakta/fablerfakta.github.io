@@ -446,3 +446,16 @@ html, body, a, button, .hero { -webkit-tap-highlight-color: transparent; }
 /* Installera som app (OM) */
 .install-btn{display:block;margin:18px auto 6px}
 .about .install-hint{font-size:.85rem;line-height:1.45;opacity:.9;text-align:center;margin:6px auto 10px;max-width:30em}
+
+/* appstorlek anpassas efter skärmen: --k sätts av fitApps() i index.html */
+.home-apps { --k: 1; --cols: 2; grid-template-columns: repeat(var(--cols), 1fr); gap: calc(10px * var(--k)); }
+.home-apps .app {
+  grid-template-columns: calc(40px * var(--k)) 1fr;
+  column-gap: calc(9px * var(--k)); row-gap: calc(7px * var(--k));
+  padding: calc(10px * var(--k)) calc(11px * var(--k)) calc(11px * var(--k));
+  border-radius: calc(16px * var(--k));
+}
+.home-apps .app img { width: calc(40px * var(--k)); height: calc(40px * var(--k)); border-radius: calc(10px * var(--k)); }
+.home-apps .app h2 { font-size: calc(.86rem * var(--k)); }
+.home-apps .app p { font-size: calc(.7rem * var(--k)); }
+@media (min-width: 700px) { .home-apps { --cols: 4; } }
