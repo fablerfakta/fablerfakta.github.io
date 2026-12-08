@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="assets/img/lampa14-apple-touch-icon.png">
   <link rel="preload" as="image" href="assets/img/hero-mobil-720.jpg" media="(max-aspect-ratio: 3/4)">
   <link rel="preload" as="image" href="assets/img/hero-1920.jpg?v=3" media="(min-aspect-ratio: 3/4)">
-  <link rel="stylesheet" href="assets/style.css?v=55">
+  <link rel="stylesheet" href="assets/style.css?v=56">
 </head>
 <body class="app-shell">
 <div class="scroller">
@@ -112,7 +112,18 @@
       </picture>
       <div class="info">
         <h2>Sjöviks Flora</h2>
-        <p>Karta över träd, buskar och blommor i trädgården på Sjövik – lägg in nya planteringar.</p>
+        <p>Karta över träd, buskar och blommor i trädgården – lägg in nya planteringar.</p>
+      </div>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+    <a class="app" href="https://fablerfakta.github.io/skadeanmalan/" rel="noopener">
+      <picture>
+        <source type="image/webp" srcset="assets/img/appar/skadeanmalan.webp?v=1">
+        <img src="assets/img/appar/skadeanmalan.png?v=1" alt="" width="96" height="96">
+      </picture>
+      <div class="info">
+        <h2>Skadeanmälan</h2>
+        <p>Tomt formulär för skadeanmälan motorfordon – fyll i direkt i mobilen och skriv ut.</p>
       </div>
       <span class="go" aria-hidden="true">→</span>
     </a>
@@ -208,12 +219,19 @@
         var bas = innerWidth >= 700 ? [4] : [2, 3];
         var grans = nav.getBoundingClientRect().top - 10;
         function passar() { return box.getBoundingClientRect().bottom - parseFloat(getComputedStyle(box).paddingBottom || 0) <= grans; }
+        box.classList.remove('kompakt');
         for (var i = 0; i < bas.length; i++) {
           box.style.setProperty('--cols', bas[i]);
           for (var k = 1; k >= 0.6; k -= 0.03) {
             box.style.setProperty('--k', k.toFixed(2));
             if (passar()) return;
           }
+        }
+        // fortfarande för trångt: visa bara ikon och namn
+        box.classList.add('kompakt');
+        for (var k2 = 1; k2 >= 0.5; k2 -= 0.03) {
+          box.style.setProperty('--k', k2.toFixed(2));
+          if (passar()) return;
         }
       }
       window.addEventListener('resize', fitApps);

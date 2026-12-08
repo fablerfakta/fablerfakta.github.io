@@ -459,3 +459,6 @@ html, body, a, button, .hero { -webkit-tap-highlight-color: transparent; }
 .home-apps .app h2 { font-size: calc(.86rem * var(--k)); }
 .home-apps .app p { font-size: calc(.7rem * var(--k)); }
 @media (min-width: 700px) { .home-apps { --cols: 4; } }
+/* mycket trångt: bara ikon och namn */
+.home-apps.kompakt .app p { display: none; }
+.home-apps.kompakt .app { row-gap: 0; }
