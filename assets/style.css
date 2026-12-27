@@ -462,3 +462,11 @@ html, body, a, button, .hero { -webkit-tap-highlight-color: transparent; }
 /* mycket trångt: bara ikon och namn */
 .home-apps.kompakt .app p { display: none; }
 .home-apps.kompakt .app { row-gap: 0; }
+/* korten får aldrig bli bredare än skärmen (t.ex. i LinkedIns inbyggda webbläsare) */
+.home-apps { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); max-width: 100%; box-sizing: border-box; }
+.home-apps .app { min-width: 0; }
+.home-apps .app .info, .home-apps .app h2 { min-width: 0; overflow-wrap: break-word; }
+/* kompakt (tre i bredd): ikonen överst och namnet under, centrerat */
+.home-apps.kompakt .app { grid-template-columns: 1fr; grid-template-areas: "ico" "name"; justify-items: center; text-align: center; row-gap: calc(6px * var(--k)); }
+.home-apps.kompakt .app .go { display: none; }
+.home-apps.kompakt .app h2 { font-size: calc(.8rem * var(--k)); line-height: 1.2; }
